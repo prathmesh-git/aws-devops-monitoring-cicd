@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>AWS DevOps Monitoring & CI/CD</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="DevOps Demo home">
+      <span class="brand-mark">☁</span><span>AWS <b>DevOps</b></span>
+    </a>
+    <nav><a class="active" href="/">Overview</a><a href="#services">Architecture</a><a href="#system">System info</a><a href="#roadmap">Roadmap</a></nav>
+    <div class="live-pill"><i></i> APP ONLINE</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CLOUD ENGINEERING LAB</div>
+        <h1>Build. Deploy.<br><span>Monitor. Automate.</span></h1>
+        <p class="lead">An end-to-end AWS DevOps project demonstrating containerized deployment, CI/CD automation and infrastructure observability.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#system">View application details <span>↘</span></a>
+          <a class="button secondary" href="#roadmap">Project roadmap</a>
+        </div>
+        <div class="deployed"><span class="check">✓</span><div><strong>Application is running</strong><small>Flask service responded successfully · Health endpoint: <code>/health</code></small></div></div>
+      </div>
+      <div class="hero-art" aria-label="CI/CD pipeline illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="pipeline-core"><span>CI</span><b>∞</b><span>CD</span></div>
+        <div class="tech-node node-aws"><strong>aws</strong><small>CLOUD</small></div>
+        <div class="tech-node node-jenkins"><strong>◉</strong><small>JENKINS</small></div>
+        <div class="tech-node node-docker"><strong>▦</strong><small>DOCKER</small></div>
+        <div class="tech-node node-ecr"><strong>⬡</strong><small>ECR</small></div>
+        <div class="tech-node node-prom"><strong>◈</strong><small>PROMETHEUS</small></div>
+        <div class="tech-node node-graf"><strong>▥</strong><small>GRAFANA</small></div>
+        <div class="art-caption">TARGET ARCHITECTURE <span>01 — 08</span></div>
+      </div>
+    </section>
+
+    <section class="status-grid" aria-label="Application status">
+      <article class="stat-card"><div class="stat-icon green">⌘</div><div><small>APPLICATION STATUS</small><strong class="green-text">Healthy</strong><span>Flask endpoint responding</span></div><b class="corner-dot"></b></article>
+      <article class="stat-card"><div class="stat-icon blue">▣</div><div><small>ENVIRONMENT</small><strong>{{ environment|title }}</strong><span>Runtime configuration</span></div></article>
+      <article class="stat-card"><div class="stat-icon purple">⌁</div><div><small>APP VERSION</small><strong>{{ app_version }}</strong><span>Current release</span></div></article>
+      <article class="stat-card"><div class="stat-icon orange">⌖</div><div><small>HOSTNAME</small><strong class="hostname">{{ hostname }}</strong><span>Machine running Flask</span></div></article>
+    </section>
+
+    <section class="content-grid" id="system">
+      <article class="panel system-panel">
+        <div class="panel-heading"><div><span class="heading-icon">⌘</span><div><h2>Runtime information</h2><p>Values read from the running Flask process</p></div></div><span class="tag">LIVE APP DATA</span></div>
+        <div class="info-table">
+          <div><span>Hostname</span><strong>{{ hostname }}</strong></div>
+          <div><span>Environment</span><strong>{{ environment }}</strong></div>
+          <div><span>Application version</span><strong>{{ app_version }}</strong></div>
+          <div><span>Python version</span><strong>{{ python_version }}</strong></div>
+          <div><span>Flask version</span><strong>{{ flask_version }}</strong></div>
+          <div><span>Process started</span><strong>{{ started_at }}</strong></div>
+        </div>
+        <div class="endpoint"><span class="endpoint-dot"></span><span>Health endpoint</span><code>GET /health</code><a href="/health" target="_blank" rel="noreferrer">Test ↗</a></div>
+      </article>
+
+      <article class="panel architecture-panel" id="services">
+        <div class="panel-heading"><div><span class="heading-icon blue-icon">⌁</span><div><h2>Project architecture</h2><p>Components planned for this implementation</p></div></div><span class="tag muted-tag">BUILD PLAN</span></div>
+        <div class="service-list">
+          <div class="service"><span class="service-logo aws-logo">aws</span><div><strong>Amazon EC2</strong><small>Application host</small></div><span class="state current">IN USE</span></div>
+          <div class="service"><span class="service-logo docker-logo">▦</span><div><strong>Docker & ECR</strong><small>Container build and registry</small></div><span class="state planned">PLANNED</span></div>
+          <div class="service"><span class="service-logo jenkins-logo">◉</span><div><strong>Jenkins</strong><small>CI/CD pipeline</small></div><span class="state planned">PLANNED</span></div>
+          <div class="service"><span class="service-logo prom-logo">◈</span><div><strong>Prometheus & Grafana</strong><small>Metrics and dashboards</small></div><span class="state planned">PLANNED</span></div>
+          <div class="service"><span class="service-logo otel-logo">◎</span><div><strong>Alertmanager & OpenTelemetry</strong><small>Alerting and traces</small></div><span class="state planned">PLANNED</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel roadmap-panel" id="roadmap">
+      <div class="panel-heading"><div><span class="heading-icon purple-icon">↗</span><div><h2>Implementation roadmap</h2><p>We'll update each phase as it is completed</p></div></div><span class="tag muted-tag">PROJECT TRACKER</span></div>
+      <div class="roadmap">
+        <div class="phase done"><b>01</b><span>AWS infrastructure</span><small>Current setup</small></div>
+        <div class="phase"><b>02</b><span>Docker application</span><small>Next step</small></div>
+        <div class="phase"><b>03</b><span>Prometheus</span><small>Monitoring</small></div>
+        <div class="phase"><b>04</b><span>Grafana</span><small>Dashboards</small></div>
+        <div class="phase"><b>05</b><span>Jenkins</span><small>CI/CD</small></div>
+        <div class="phase"><b>06</b><span>ECR deployment</span><small>Automation</small></div>
+        <div class="phase"><b>07</b><span>Alertmanager</span><small>Alerting</small></div>
+        <div class="phase"><b>08</b><span>OpenTelemetry</span><small>Tracing</small></div>
+      </div>
+    </section>
+    <footer><span> <b> AWS DevOps Lab</b> · Learning by building</span><span>FLASK · AWS · DOCKER · OBSERVABILITY</span></footer>
+  </main>
+</body>
+</html>
