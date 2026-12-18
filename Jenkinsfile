@@ -67,12 +67,14 @@ pipeline {
 
                     docker rm -f $CONTAINER_NAME || true
 
-                    docker run -d \
-                        --name $CONTAINER_NAME \
-                        --restart unless-stopped \
-                        -p 5000:5000 \
-                        $DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER
-
+                   docker run -d \
+                    --name $CONTAINER_NAME \
+                    --restart unless-stopped \
+                    --network observability \
+                    -e OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318 \
+                    -e OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
+                    -p 5000:5000 \
+                    $DOCKERHUB_USER/$IMAGE_NAME:$BUILD_NUMBER
                     sleep 5
                     curl -f http://localhost:5000/health
                 '''
