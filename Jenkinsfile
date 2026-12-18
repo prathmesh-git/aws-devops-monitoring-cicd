@@ -70,7 +70,7 @@ pipeline {
                    docker run -d \
                     --name $CONTAINER_NAME \
                     --restart unless-stopped \
-                    --network observability \
+                    --network obs \
                     -e OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318 \
                     -e OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf \
                     -p 5000:5000 \
