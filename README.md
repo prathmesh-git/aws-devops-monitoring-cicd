@@ -199,7 +199,7 @@ All project screenshots are available in `docs/screenshots/`.
 
 **OpenTelemetry Collector Receiving Traces**
 
-![OpenTelemetry Traces](docs/screenshots/opentelemetry-traces.png)
+![OpenTelemetry Traces](docs/screenshots/opentele-traces.png)
 
 ## Project Directory Structure
 
